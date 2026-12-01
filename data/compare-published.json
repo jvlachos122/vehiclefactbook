@@ -1294,6 +1294,25 @@
         "modelName": "Tundra",
         "configCount": 171
       }
+    },
+    {
+      "slug": "bmw-4-series-vs-mercedes-benz-cle-class",
+      "year": 2027,
+      "classFamily": "Subcompact Cars",
+      "left": {
+        "makeSlug": "bmw",
+        "makeName": "BMW",
+        "modelSlug": "4-series",
+        "modelName": "4 Series",
+        "configCount": 174
+      },
+      "right": {
+        "makeSlug": "mercedes-benz",
+        "makeName": "Mercedes-Benz",
+        "modelSlug": "cle-class",
+        "modelName": "CLE-Class",
+        "configCount": 23
+      }
     }
   ]
 }

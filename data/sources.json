@@ -1,34 +1,34 @@
 {
   "recalls_post_2010": {
     "url": "https://static.nhtsa.gov/odi/ffdd/rcl/FLAT_RCL_POST_2010.zip",
-    "sha256": "ce12cfa419c81a29b00a4e1e45ab988e2b1433a4fcad0b6f2baaf2ee1eb6f3be",
-    "bytes": 15069192,
-    "lastModified": "Mon, 23 Nov 2026 08:03:41 GMT",
-    "fileDate": "2026-11-23",
+    "sha256": "295f8ebc8566a73fe993484e56e21c77d82414b69d58b2f09a7cb0a2f3d63324",
+    "bytes": 15097244,
+    "lastModified": "Mon, 30 Nov 2026 08:03:43 GMT",
+    "fileDate": "2026-11-30",
     "textFile": "FLAT_RCL_POST_2010.txt"
   },
   "recalls_pre_2010": {
     "url": "https://static.nhtsa.gov/odi/ffdd/rcl/FLAT_RCL_PRE_2010.zip",
-    "sha256": "d1d8205d565268ffdb84be21092a69efcda750c726d99fcf043c7f4d55a0a135",
-    "bytes": 7448957,
-    "lastModified": "Mon, 23 Nov 2026 08:03:41 GMT",
-    "fileDate": "2026-11-23",
+    "sha256": "b721ae73c03a25985a6f6edbf7044910f52fbd1e1970388b346928e7ea59c30c",
+    "bytes": 7440781,
+    "lastModified": "Mon, 30 Nov 2026 08:03:43 GMT",
+    "fileDate": "2026-11-30",
     "textFile": "FLAT_RCL_PRE_2010.txt"
   },
   "complaints": {
     "url": "https://static.nhtsa.gov/odi/ffdd/cmpl/FLAT_CMPL.zip",
-    "sha256": "26fc165bf383b3302e964cf0f084c50b1034d274c3791e5ca46fc713361744aa",
-    "bytes": 377277612,
-    "lastModified": "Mon, 23 Nov 2026 10:08:00 GMT",
-    "fileDate": "2026-11-23",
+    "sha256": "7d0c34e3292e6d416441d279ae8275d90a90310823752b67f6949c203628c827",
+    "bytes": 377622827,
+    "lastModified": "Mon, 30 Nov 2026 10:06:53 GMT",
+    "fileDate": "2026-11-30",
     "textFile": "FLAT_CMPL.txt"
   },
   "investigations": {
     "url": "https://static.nhtsa.gov/odi/ffdd/inv/FLAT_INV.zip",
-    "sha256": "4edbfab3d87f08364372a5bc634a461c9e2a55c689a30e723920f9947ad2cb19",
+    "sha256": "ff741a485ca95b6d36c7419449cec9a7f2c7c512d7bd355c22244abef8194c3c",
     "bytes": 4305907,
-    "lastModified": "Mon, 23 Nov 2026 09:03:53 GMT",
-    "fileDate": "2026-11-23",
+    "lastModified": "Mon, 30 Nov 2026 09:04:32 GMT",
+    "fileDate": "2026-11-30",
     "textFile": "FLAT_INV.txt"
   },
   "epa": {
@@ -41,58 +41,58 @@
   },
   "mfr_comms_1995_1999": {
     "url": "https://static.nhtsa.gov/odi/ffdd/tsbs/TSBS_RECEIVED_1995-1999.zip",
-    "sha256": "b6493694d4a1ea084204c00f900ba3c5c0ee3fb2b24361b4e5607f0a3a666da5",
-    "bytes": 1103500,
-    "lastModified": "Mon, 23 Nov 2026 11:04:58 GMT",
-    "fileDate": "2026-11-23",
+    "sha256": "88aa7af9f5b7824d034ebf38b83b716f17f9585f4f529790c240e852ceb17ca9",
+    "bytes": 1103371,
+    "lastModified": "Mon, 30 Nov 2026 11:05:39 GMT",
+    "fileDate": "2026-11-30",
     "textFile": "TSBS_RECEIVED_1995-1999.txt"
   },
   "mfr_comms_2000_2004": {
     "url": "https://static.nhtsa.gov/odi/ffdd/tsbs/TSBS_RECEIVED_2000-2004.zip",
-    "sha256": "8e7dcc2922dfe006e52eb9a5fab01efe962c1ae2364b4204b67013b658fc19ff",
-    "bytes": 2729908,
-    "lastModified": "Mon, 23 Nov 2026 11:04:58 GMT",
-    "fileDate": "2026-11-23",
+    "sha256": "c0cdf81482008df4e83015bd91927a1eb422e975897a7dd823ee84e1a8a3f1b1",
+    "bytes": 2729668,
+    "lastModified": "Mon, 30 Nov 2026 11:05:45 GMT",
+    "fileDate": "2026-11-30",
     "textFile": "TSBS_RECEIVED_2000-2004.txt"
   },
   "mfr_comms_2005_2009": {
     "url": "https://static.nhtsa.gov/odi/ffdd/tsbs/TSBS_RECEIVED_2005-2009.zip",
-    "sha256": "fdf0f672d276d91812b8ba14f63e3a3fdf46b08376234cae6800921a4a5b3afb",
-    "bytes": 1633271,
-    "lastModified": "Mon, 23 Nov 2026 11:04:52 GMT",
-    "fileDate": "2026-11-23",
+    "sha256": "59796f09e57a8567cd84a0b7237a689a570c2340b411648363c2058b138b3442",
+    "bytes": 1631114,
+    "lastModified": "Mon, 30 Nov 2026 11:05:44 GMT",
+    "fileDate": "2026-11-30",
     "textFile": "TSBS_RECEIVED_2005-2009.txt"
   },
   "mfr_comms_2010_2014": {
     "url": "https://static.nhtsa.gov/odi/ffdd/tsbs/TSBS_RECEIVED_2010-2014.zip",
-    "sha256": "2be3d32d98cbd105c684752079b5aefd710db4584d1689ddf9f029ef637e4144",
-    "bytes": 4461469,
-    "lastModified": "Mon, 23 Nov 2026 11:05:09 GMT",
-    "fileDate": "2026-11-23",
+    "sha256": "6e4071485e47264b2e6f4eb6274f5a07bfbaeb5da9d6edd8e51c4987e9093906",
+    "bytes": 4459475,
+    "lastModified": "Mon, 30 Nov 2026 11:05:55 GMT",
+    "fileDate": "2026-11-30",
     "textFile": "TSBS_RECEIVED_2010-2014.txt"
   },
   "mfr_comms_2015_2019": {
     "url": "https://static.nhtsa.gov/odi/ffdd/tsbs/TSBS_RECEIVED_2015-2019.zip",
-    "sha256": "166706b3b1f2110d03987082fc4d56198ffceeb39a7b79b34a884442803600b4",
-    "bytes": 32938820,
-    "lastModified": "Mon, 23 Nov 2026 11:10:54 GMT",
-    "fileDate": "2026-11-23",
+    "sha256": "87cefe5c5d08fe1f42b79ae35911c9a0187c845cac84b06b1af7677715f4c6a5",
+    "bytes": 32910967,
+    "lastModified": "Mon, 30 Nov 2026 11:11:58 GMT",
+    "fileDate": "2026-11-30",
     "textFile": "TSBS_RECEIVED_2015-2019.txt"
   },
   "mfr_comms_2020_2024": {
     "url": "https://static.nhtsa.gov/odi/ffdd/tsbs/TSBS_RECEIVED_2020-2024.zip",
-    "sha256": "61bb2a97d0817e5cfcb9b898acd5b7b712aa8de4949259dd17297768df69afdc",
-    "bytes": 31796206,
-    "lastModified": "Mon, 23 Nov 2026 11:11:22 GMT",
-    "fileDate": "2026-11-23",
+    "sha256": "a7f1fad051f5e4d4f842a73e42ca41b76dc20c2eda0e04fa0e3506efb817aa88",
+    "bytes": 31765629,
+    "lastModified": "Mon, 30 Nov 2026 11:12:11 GMT",
+    "fileDate": "2026-11-30",
     "textFile": "TSBS_RECEIVED_2020-2024.txt"
   },
   "mfr_comms_2025_2026": {
     "url": "https://static.nhtsa.gov/odi/ffdd/tsbs/TSBS_RECEIVED_2025-2026.zip",
-    "sha256": "b3c4ce410929435556c7a501f20b98e64abe7045ba6314952de8072202d61c21",
-    "bytes": 13051301,
-    "lastModified": "Mon, 23 Nov 2026 11:07:01 GMT",
-    "fileDate": "2026-11-23",
+    "sha256": "76b3dd747d2ca2c8728b7131c186679ce11545b4af014b43f314bb6b9514b18e",
+    "bytes": 13059063,
+    "lastModified": "Mon, 30 Nov 2026 11:07:24 GMT",
+    "fileDate": "2026-11-30",
     "textFile": "TSBS_RECEIVED_2025-2026.txt"
   }
 }

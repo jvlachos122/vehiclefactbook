@@ -1,10 +1,10 @@
 {
-  "generatedAt": "2026-11-23T00:00:00Z",
+  "generatedAt": "2026-11-30T00:00:00Z",
   "dates": {
-    "recalls": "2026-11-23",
-    "complaints": "2026-11-23",
-    "investigations": "2026-11-23",
-    "communications": "2026-11-23",
+    "recalls": "2026-11-30",
+    "complaints": "2026-11-30",
+    "investigations": "2026-11-30",
+    "communications": "2026-11-30",
     "epa": "2026-11-20"
   },
   "counts": {
@@ -15,40 +15,40 @@
     "publishedModels": 1026,
     "mmySpine": 8241,
     "publishedMmy": 8241,
-    "matchedMmy": 7134,
-    "unmatchedMmy": 1107,
+    "matchedMmy": 7135,
+    "unmatchedMmy": 1106,
     "matchMethods": {
-      "exact": 6217,
-      "series": 79,
+      "exact": 6218,
+      "series": 80,
       "prefix": 108,
       "slash": 101,
       "epa-suffix": 58,
       "manual": 199,
       "trim": 14,
-      "suffix": 71,
+      "suffix": 70,
       "class": 256,
       "code": 31
     },
     "yearsPages": 673,
-    "recallRowsPost": 248586,
+    "recallRowsPost": 248698,
     "recallRowsPre": 81715,
-    "vehicleCampaignsPost2010": 13778,
+    "vehicleCampaignsPost2010": 13785,
     "vehicleCampaignsPre2010": 12721,
-    "complaintRows": 2269292,
-    "complaintVehicleRows": 2196673,
-    "complaintVehicleOdino": 1614845,
+    "complaintRows": 2270756,
+    "complaintVehicleRows": 2198103,
+    "complaintVehicleOdino": 1615775,
     "investigationRows": 154505,
     "investigationActions": 5361,
     "investigationActionsNoCloseDate": 228,
-    "communicationRows": 5917288,
-    "communicationIds": 261602,
-    "communicationMatched": 2737374,
+    "communicationRows": 5919560,
+    "communicationIds": 261725,
+    "communicationMatched": 2737920,
     "communicationAddedMin": "1995-01-05",
-    "communicationAddedMax": "2026-11-21",
+    "communicationAddedMax": "2026-11-30",
     "doNotDrive": 205,
     "parkOutside": 104,
     "takata": 33,
-    "thisWeek": 4
+    "thisWeek": 11
   },
   "ncap": {
     "2011": {
@@ -161,14 +161,14 @@
       "makes": 38,
       "models": 448,
       "failures": 0,
-      "fetchedAt": "2026-11-23T22:46:26Z"
+      "fetchedAt": "2026-12-01T00:12:57Z"
     },
     "2027": {
       "variants": 474,
       "makes": 30,
       "models": 339,
       "failures": 0,
-      "fetchedAt": "2026-11-23T22:48:33Z"
+      "fetchedAt": "2026-12-01T00:15:04Z"
     }
   }
 }

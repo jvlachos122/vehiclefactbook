@@ -149,7 +149,7 @@ test("selection requires the same make tier and the same fuel type", () => {
   assert.equal(fuelTypeFromConfigs([{ atv: "Diesel", fuel: "Diesel" }]), "diesel");
 });
 
-test("published pairs follow the rule and two samples match the source files", () => {
+test("published pairs follow the rule and match the source files", () => {
   const pairs = loadExamplePairs();
   const meta = loadMeta();
   const summary = JSON.parse(readFileSync(join(root, "data/site/summary.json"), "utf8"));
@@ -188,10 +188,47 @@ test("published pairs follow the rule and two samples match the source files", (
     assert.doesNotMatch(copy, /\bVIN\b/);
     assert.equal(copy.includes('"camp"'), false);
     assert.equal(copy.includes("odino"), false);
+    assert.match(doc.answer, new RegExp(formatDate(meta.dates.epa).replace(/[.*+?^${}()|[\]\\]/g, "\\$&")));
+    assert.match(doc.caveat, /received so far/);
+    assert.match(doc.caveat, /More complaints can mean more cars sold/);
+    assert.match(doc.tableCaption, /received so far/);
     for (const side of [pair.left, pair.right]) {
       for (const key of Object.keys(side)) {
         assert.notEqual(["vin", "city", "dealer", "phone", "operator", "narrative", "odino", "summary", "top", "complaintsText"].includes(key), true);
       }
+      const make = summary.makes.find((item) => item.slug === side.makeSlug);
+      const model = make.models.find((item) => item.slug === side.modelSlug);
+      const row = model.years.find((item) => item.y === pair.year);
+      const detail = JSON.parse(readFileSync(join(root, "data/site/models", side.makeSlug, `${side.modelSlug}.json`), "utf8")).years[String(pair.year)];
+      assert.equal(side.recalls, row.recalls, pair.slug);
+      assert.equal(side.complaints, row.complaints, pair.slug);
+      assert.equal(side.complaints, complaintCount(detail), pair.slug);
+      assert.equal(side.recalls, recallCount(detail), pair.slug);
+      assert.equal(side.mpgMin, row.mpgMin, pair.slug);
+      assert.equal(side.mpgMax, row.mpgMax, pair.slug);
+      assert.equal(side.kwhMin, row.kwhMin, pair.slug);
+      assert.equal(side.kwhMax, row.kwhMax, pair.slug);
+      assert.equal(side.costMin, row.costMin, pair.slug);
+      assert.equal(side.costMax, row.costMax, pair.slug);
+      assert.equal(side.rangeMax, row.rangeMax, pair.slug);
+      assert.equal(side.starMin, row.starMin, pair.slug);
+      assert.equal(side.starMax, row.starMax, pair.slug);
+      assert.equal(side.evOnly, row.evOnly, pair.slug);
+      const figures = directFigures(detail.configs);
+      assert.equal(side.cityMin, figures.cityMin, pair.slug);
+      assert.equal(side.cityMax, figures.cityMax, pair.slug);
+      assert.equal(side.hwyMin, figures.hwyMin, pair.slug);
+      assert.equal(side.hwyMax, figures.hwyMax, pair.slug);
+      assert.equal(side.rangeMin, figures.rangeMin, pair.slug);
+      const again = fuelAndStars(detail.configs, detail.ncap);
+      assert.equal(side.mpgMin, again.mpgMin, pair.slug);
+      assert.equal(side.cityMin, again.cityMin, pair.slug);
+      assert.equal(side.starMin, again.starMin, pair.slug);
+      if (side.mpgMin != null) assert.match(doc.answer, new RegExp(String(side.mpgMin)));
+      if (side.kwhMin != null) assert.match(doc.answer, /kWh\/100 mi/);
+      const rowText = doc.rows.find((item) => item.label === "Complaints received so far");
+      const shown = side === pair.left ? rowText.left : rowText.right;
+      assert.equal(shown, side.complaints.toLocaleString("en-US"), pair.slug);
     }
   }
   for (const count of classUse.values()) assert.ok(count <= EXAMPLE_PAIRS_PER_CLASS);
@@ -224,54 +261,6 @@ test("published pairs follow the rule and two samples match the source files", (
   for (const slug of ["bmw-7-series-vs-honda-accord", "audi-a8-vs-hyundai-sonata"]) {
     assert.equal(live.has(slug), false, slug);
     assert.ok(redirects.some((item) => item.slug === slug), slug);
-  }
-
-  for (const slug of ["chevrolet-silverado-vs-gmc-sierra", "honda-civic-vs-toyota-camry"]) {
-    const pair = pairs.find((item) => item.slug === slug);
-    assert.ok(pair, slug);
-    const doc = pairDocument(pair, {
-      dates: meta.dates,
-      ncapFetched: meta.ncap[String(pair.year)].fetchedAt,
-    });
-    assert.match(doc.answer, new RegExp(formatDate(meta.dates.epa).replace(/[.*+?^${}()|[\]\\]/g, "\\$&")));
-    assert.match(doc.caveat, /received so far/);
-    assert.match(doc.caveat, /More complaints can mean more cars sold/);
-    assert.match(doc.tableCaption, /received so far/);
-    for (const side of [pair.left, pair.right]) {
-      const make = summary.makes.find((item) => item.slug === side.makeSlug);
-      const model = make.models.find((item) => item.slug === side.modelSlug);
-      const row = model.years.find((item) => item.y === pair.year);
-      const detail = JSON.parse(readFileSync(join(root, "data/site/models", side.makeSlug, `${side.modelSlug}.json`), "utf8")).years[String(pair.year)];
-      assert.equal(side.recalls, row.recalls);
-      assert.equal(side.complaints, row.complaints);
-      assert.equal(side.complaints, complaintCount(detail));
-      assert.equal(side.recalls, recallCount(detail));
-      assert.equal(side.mpgMin, row.mpgMin);
-      assert.equal(side.mpgMax, row.mpgMax);
-      assert.equal(side.kwhMin, row.kwhMin);
-      assert.equal(side.kwhMax, row.kwhMax);
-      assert.equal(side.costMin, row.costMin);
-      assert.equal(side.costMax, row.costMax);
-      assert.equal(side.rangeMax, row.rangeMax);
-      assert.equal(side.starMin, row.starMin);
-      assert.equal(side.starMax, row.starMax);
-      assert.equal(side.evOnly, row.evOnly);
-      const figures = directFigures(detail.configs);
-      assert.equal(side.cityMin, figures.cityMin);
-      assert.equal(side.cityMax, figures.cityMax);
-      assert.equal(side.hwyMin, figures.hwyMin);
-      assert.equal(side.hwyMax, figures.hwyMax);
-      assert.equal(side.rangeMin, figures.rangeMin);
-      const again = fuelAndStars(detail.configs, detail.ncap);
-      assert.equal(side.mpgMin, again.mpgMin);
-      assert.equal(side.cityMin, again.cityMin);
-      assert.equal(side.starMin, again.starMin);
-      if (side.mpgMin != null) assert.match(doc.answer, new RegExp(String(side.mpgMin)));
-      if (side.kwhMin != null) assert.match(doc.answer, /kWh\/100 mi/);
-      const rowText = doc.rows.find((item) => item.label === "Complaints received so far");
-      const shown = side === pair.left ? rowText.left : rowText.right;
-      assert.equal(shown, side.complaints.toLocaleString("en-US"));
-    }
   }
 });
 
@@ -391,32 +380,45 @@ test("a compare URL built on main stays built or becomes a redirect stub", () =>
   const removed = removedComparePaths();
   for (const slug of stubbed) assert.equal(removed.has(`/compare/${slug}/`), true, slug);
   for (const slug of live) assert.equal(removed.has(`/compare/${slug}/`), false, slug);
-  const pinned = new Map([
-    ["chevrolet-equinox-vs-kia-sportage", "/compare/hyundai-santa-fe-vs-kia-sportage/"],
-    ["kia-sorento-vs-mitsubishi-outlander", "/compare/mitsubishi-outlander-vs-toyota-rav4/"],
-    ["chevrolet-cruze-vs-volkswagen-beetle", "/volkswagen/beetle/"],
-    ["chevrolet-suburban-vs-porsche-cayenne", "/compare/bmw-x5-vs-porsche-cayenne/"],
-    ["ford-escape-vs-hyundai-santa-fe", "/compare/hyundai-santa-fe-vs-kia-sportage/"],
-    ["ford-explorer-vs-rivian-r1s", "/compare/ford-explorer-vs-gmc-yukon/"],
-    ["jeep-wrangler-vs-toyota-rav4", "/compare/ford-escape-vs-jeep-wrangler/"],
-    ["lexus-is-vs-toyota-corolla", "/compare/toyota-corolla-vs-volkswagen-jetta/"],
-    ["mercedes-benz-cla-class-vs-volkswagen-jetta", "/compare/toyota-corolla-vs-volkswagen-jetta/"],
-    ["mini-cooper-vs-toyota-corolla", "/compare/lexus-is-vs-mini-cooper/"],
-    ["mini-cooper-vs-volkswagen-jetta", "/compare/lexus-is-vs-mini-cooper/"],
-    ["dodge-charger-vs-genesis-g80", "/dodge/charger/"],
-  ]);
+  // Built on main, including pairs the tier rule retired. The selector can publish
+  // a same-tier slug again. A stub's path is the current shared-model pair, else
+  // the model page. It is not frozen: dodge-charger-vs-genesis-g80 pointed at
+  // /dodge/charger/ until the Genesis G80 joined a current comparison.
+  const watched = [
+    "chevrolet-equinox-vs-kia-sportage",
+    "kia-sorento-vs-mitsubishi-outlander",
+    "chevrolet-cruze-vs-volkswagen-beetle",
+    "chevrolet-suburban-vs-porsche-cayenne",
+    "ford-escape-vs-hyundai-santa-fe",
+    "ford-explorer-vs-rivian-r1s",
+    "jeep-wrangler-vs-toyota-rav4",
+    "lexus-is-vs-toyota-corolla",
+    "mercedes-benz-cla-class-vs-volkswagen-jetta",
+    "mini-cooper-vs-toyota-corolla",
+    "mini-cooper-vs-volkswagen-jetta",
+    "dodge-charger-vs-genesis-g80",
+  ];
   const bySlug = new Map(redirects.map((redirect) => [redirect.slug, redirect]));
-  for (const [slug, path] of pinned) {
+  const publishedBySlug = new Map(published.map((pair) => [pair.slug, pair]));
+  for (const slug of watched) {
+    assert.equal(recorded.has(slug), true, slug);
+    const source = publishedBySlug.get(slug);
+    assert.ok(source, slug);
     const redirect = bySlug.get(slug);
+    if (makeTier(source.left.makeSlug) !== makeTier(source.right.makeSlug)) {
+      assert.equal(live.has(slug), false, slug);
+    }
+    if (live.has(slug)) {
+      assert.equal(redirect, undefined, slug);
+      continue;
+    }
     assert.ok(redirect, slug);
-    assert.equal(live.has(slug), false, slug);
-    assert.equal(redirect.replacementPath, path, slug);
+    const expected = expectedRedirect(source, pairs);
+    assert.equal(redirect.replacementKind, expected.kind, slug);
+    assert.equal(redirect.replacementPath, expected.path, slug);
     assert.equal(redirect.replacementKind === "pair" || redirect.replacementKind === "model", true, slug);
     assert.doesNotMatch(redirectAnswer(redirect), BANNED_PAIR_WORDS);
   }
-  assert.equal(bySlug.get("chevrolet-equinox-vs-kia-sportage").reason, "refresh");
-  assert.equal(bySlug.get("kia-sorento-vs-mitsubishi-outlander").reason, "refresh");
-  assert.equal(bySlug.get("dodge-charger-vs-genesis-g80").reason, "rule");
   const page = readFileSync(join(root, "src/pages/compare/[pair].astro"), "utf8");
   assert.match(page, /canonicalPath=\{moved \? redirect\.replacementPath : path\}/);
   assert.match(page, /noindex=\{moved\}/);

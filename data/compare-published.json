@@ -1313,6 +1313,101 @@
         "modelName": "CLE-Class",
         "configCount": 23
       }
+    },
+    {
+      "slug": "honda-civic-vs-volkswagen-golf-gti",
+      "year": 2026,
+      "classFamily": "Midsize Cars",
+      "left": {
+        "makeSlug": "honda",
+        "makeName": "Honda",
+        "modelSlug": "civic",
+        "modelName": "Civic",
+        "configCount": 240
+      },
+      "right": {
+        "makeSlug": "volkswagen",
+        "makeName": "Volkswagen",
+        "modelSlug": "golf-gti",
+        "modelName": "Golf/GTI",
+        "configCount": 182
+      }
+    },
+    {
+      "slug": "bmw-7-series-vs-mercedes-benz-s-class",
+      "year": 2026,
+      "classFamily": "Large Cars",
+      "left": {
+        "makeSlug": "bmw",
+        "makeName": "BMW",
+        "modelSlug": "7-series",
+        "modelName": "7 Series",
+        "configCount": 159
+      },
+      "right": {
+        "makeSlug": "mercedes-benz",
+        "makeName": "Mercedes-Benz",
+        "modelSlug": "s-class",
+        "modelName": "S-Class",
+        "configCount": 183
+      }
+    },
+    {
+      "slug": "hyundai-elantra-vs-mazda-3",
+      "year": 2026,
+      "classFamily": "Midsize Cars",
+      "left": {
+        "makeSlug": "hyundai",
+        "makeName": "Hyundai",
+        "modelSlug": "elantra",
+        "modelName": "Elantra",
+        "configCount": 147
+      },
+      "right": {
+        "makeSlug": "mazda",
+        "makeName": "Mazda",
+        "modelSlug": "3",
+        "modelName": "3",
+        "configCount": 162
+      }
+    },
+    {
+      "slug": "genesis-g80-vs-porsche-panamera",
+      "year": 2027,
+      "classFamily": "Large Cars",
+      "left": {
+        "makeSlug": "genesis",
+        "makeName": "Genesis",
+        "modelSlug": "g80",
+        "modelName": "G80",
+        "configCount": 43
+      },
+      "right": {
+        "makeSlug": "porsche",
+        "makeName": "Porsche",
+        "modelSlug": "panamera",
+        "modelName": "Panamera",
+        "configCount": 179
+      }
+    },
+    {
+      "slug": "toyota-avalon-vs-volkswagen-passat",
+      "year": 2022,
+      "classFamily": "Midsize Cars",
+      "left": {
+        "makeSlug": "toyota",
+        "makeName": "Toyota",
+        "modelSlug": "avalon",
+        "modelName": "Avalon",
+        "configCount": 45
+      },
+      "right": {
+        "makeSlug": "volkswagen",
+        "makeName": "Volkswagen",
+        "modelSlug": "passat",
+        "modelName": "Passat",
+        "configCount": 134
+      }
     }
   ]
 }
